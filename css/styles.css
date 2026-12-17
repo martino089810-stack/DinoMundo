@@ -1,0 +1,1161 @@
+/*01. VARIABLES Y REINICIO*/
+:root {
+  --ink: #283326;
+  --moss: #526b42;
+  --gold: #c28b42;
+  --paper: #f1e4c7;
+  --paper-dark: #e8d6b2;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #52654a 0%,
+            #24352c 65%,
+            #14231f 100%
+        );
+
+    font-family: "Nunito", sans-serif;
+}
+
+ /*02. FONDO Y ENCABEZADO*/ 
+.topbar {
+  width: min(1120px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+  color: #d8c69e;
+}
+
+.brand {
+  color: #f6e9c9;
+  font-family: "DM Serif Display", serif;
+  font-size: 25px;
+  letter-spacing: .12em;
+}
+
+.instruction {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-align: right;
+}
+
+/* 03. CONTENEDOR Y PÁGINAS */
+.book-stage {
+    position: relative;
+
+    width: min(1100px, 94vw);
+    height: min(680px, 78vh);
+
+    min-height: 450px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    perspective: 1800px;
+
+    filter:
+        drop-shadow(0 30px 35px #0009);
+}
+
+#book {
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+}
+
+.page {
+  position: relative;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.page-number {
+  position: absolute;
+  bottom: 15px;
+  z-index: 5;
+  font-size: 10px;
+  letter-spacing: .12em;
+  opacity: .58;
+}
+
+.left-page .page-number,
+.guide-page .page-number {
+  left: 25px;
+}
+
+.right-page .page-number,
+.blank-page .page-number {
+  right: 25px;
+}
+
+/* 04. PORTADA Y CONTRAPORTADA */
+.page-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f7edcf;
+  text-align: center;
+  background: radial-gradient(circle at 50% 42%, #71834c, #263d30 72%);
+}
+
+.cover-frame {
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  outline: 2px solid #d4b16d;
+  outline-offset: -14px;
+  border: 10px solid #6b4b2b;
+}
+
+.cover-kicker {
+  color: #e5c27d;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .3em;
+}
+
+.cover-symbol {
+  margin: 14px 0;
+  font-size: 100px;
+  filter: drop-shadow(0 15px 10px #14251c);
+}
+
+.cover-frame h1 {
+  margin: 12px 0 4px;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(40px, 6vw, 76px);
+  letter-spacing: .08em;
+  text-shadow: 0 5px 15px #15251c;
+}
+
+.cover-frame p {
+  font-size: 13px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.cover-bottom {
+  margin-top: 34px;
+  color: #e3c58e;
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+
+.back-cover {
+  background: radial-gradient(circle at 50% 42%, #887044, #3c3425 72%);
+}
+
+/* 05. FONDO PANORÁMICO DEL DINOSAURIO
+   Coloca tu imagen en assets/allosaurus.jpg.
+   La misma imagen se amplía al doble del ancho de cada hoja.
+   Cada página muestra una mitad distinta. */
+.spread-page {
+  position: relative;
+  background-color: var(--paper);
+}
+
+.spread-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("../assets/allosaurus.jpg");
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.left-page .spread-art {
+  background-position: left center;
+}
+
+.right-page .spread-art {
+  background-position: right center;
+}
+
+.paper-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.left-page .paper-wash {
+  background: linear-gradient(
+    90deg,
+    rgba(242, 229, 199, .96) 0%,
+    rgba(242, 229, 199, .88) 33%,
+    rgba(242, 229, 199, .12) 72%,
+    transparent 100%
+  );
+}
+
+.right-page .paper-wash {
+  background: linear-gradient(
+    270deg,
+    rgba(242, 229, 199, .96) 0%,
+    rgba(242, 229, 199, .89) 34%,
+    rgba(242, 229, 199, .10) 75%,
+    transparent 100%
+  );
+}
+
+/* 06. PANELES DE INFORMACIÓN */
+.page-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 35px 34px;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-left {
+  align-items: flex-start;
+}
+
+.content-right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.eyebrow {
+  color: #302311;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+}
+
+.page-content h2,
+.guide-content h2 {
+  margin: 7px 0 12px;
+  color: #2c3929;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(30px, 3.4vw, 47px);
+  line-height: 1; 
+}
+
+.lead {
+  max-width: 235px;
+  color: #394537;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.fact-list {
+  display: grid;
+  gap: 10px;
+  max-width: 235px;
+  margin-top: 20px;
+}
+
+.fact {
+  padding: 4px 0 4px 10px;
+  border-left: 3px solid #a87a3c;
+}
+
+.content-right .fact {
+  padding: 4px 10px 4px 0;
+  border-right: 3px solid #a87a3c;
+  border-left: 0;
+}
+
+.content-right .fact-list {
+  margin-left: auto;
+}
+
+.fact-label {
+  display: block;
+  color: #856338;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+
+.fact strong {
+  font-size: 12px;
+}
+
+.small-note {
+  max-width: 235px;
+  margin-top: auto;
+  padding: 10px 12px;
+  color: #4b513f;
+  font-size: 11px;
+  line-height: 1.45;
+  background: #f2e4c7dc;
+  border: 1px solid #c9ae7c;
+  border-radius: 3px;
+}
+
+/* 07. BOTONES INTERACTIVOS */
+.interaction-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 235px;
+  margin-top: 20px;
+}
+
+.action-button {
+  padding: 10px 8px;
+  color: #34402e;
+  font-family: "Nunito", sans-serif;
+  font-size: 10px;
+  font-weight: 900;
+  background: #f8edda;
+  border: 1px solid #8c7047;
+  border-radius: 5px;
+  box-shadow: 0 3px 0 #b69b70;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+
+.action-button:hover {
+  transform: translateY(-2px);
+  background: #fff7e8;
+}
+
+.action-button small {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 600;
+  opacity: .72;
+}
+
+/* 08. GUÍA Y HOJA EN BLANCO */
+.guide-page {
+  color: #35432e;
+  background: radial-gradient(circle at center, #f5ebd4, #e3d0a8);
+}
+
+.guide-content {
+  height: 100%;
+  padding: 42px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.guide-content h2 {
+  margin: 15px 0;
+  font-size: 42px;
+}
+
+.guide-intro {
+  max-width: 390px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.guide-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.guide-icon {
+  font-size: 27px;
+}
+
+.guide-item strong,
+.guide-item small {
+  display: block;
+}
+
+.guide-item strong {
+  font-size: 13px;
+}
+
+.guide-item small {
+  margin-top: 4px;
+  color: #6c725e;
+  font-size: 11px;
+}
+
+.guide-footer {
+  margin-top: 35px;
+  color: #8b6437;
+  font-family: "DM Serif Display", serif;
+  font-size: 20px;
+}
+
+.blank-page {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #f1e4c7;
+}
+
+.blank-decoration {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 55px;
+  color: #b8a783;
+  font-family: "DM Serif Display", serif;
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-align: center;
+  opacity: .55;
+}
+
+/* 09. VENTANA EMERGENTE */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #101b16c9;
+}
+
+.modal-backdrop.is-visible {
+  display: flex;
+}
+
+.modal-card {
+  position: relative;
+  width: min(430px, 100%);
+  padding: 27px;
+  color: #293528;
+  background: #f2e5c9;
+  border: 5px solid #89643a;
+  box-shadow: 0 20px 70px #0008;
+}
+
+.modal-card h3 {
+  margin: 0 0 10px;
+  font-family: "DM Serif Display", serif;
+  font-size: 29px;
+}
+
+.modal-card p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  color: #34402e;
+  font-size: 24px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+/* 10. ADAPTACIÓN MÓVIL */
+.page-footer {
+  margin-top: 16px;
+  color: #c6cdbb;
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 16px 6px;
+    justify-content: flex-start;
+  }
+
+  .topbar {
+    margin-bottom: 10px;
+  }
+
+  .instruction {
+    max-width: 55%;
+    font-size: 9px;
+  }
+
+  .book-stage {
+    width: 96vw;
+    height: 72vh;
+    min-height: 480px;
+  }
+
+  .page-content {
+    padding: 22px 17px;
+  }
+
+  .lead,
+  .fact-list,
+  .small-note,
+  .interaction-grid {
+    width: 180px;
+    max-width: 180px;
+  }
+
+  .fact-list {
+    gap: 7px;
+  }
+
+  .fact strong {
+    font-size: 10px;
+  }
+
+  .action-button {
+    padding: 8px 4px;
+    font-size: 9px;
+  }
+
+  .page-content h2 {
+    font-size: 30px;
+  }
+
+  .cover-symbol {
+    font-size: 78px;
+  }
+
+  .guide-content {
+    padding: 24px 18px;
+  }
+
+  .guide-content h2 {
+    font-size: 32px;
+  }
+  }
+
+
+/* Cierre del media query */
+
+
+  /* =========================================
+   CONTROLES INTERACTIVOS DE DINOMUNDO
+========================================= */
+
+.spread-page {
+    position: relative;
+}
+
+/* Zona de botones de cada página */
+.page-controls {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    bottom: 8%;
+    transform: translateX(-50%);
+
+    width: 82%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    pointer-events: none;
+}
+
+/* Botones individuales */
+.action-button {
+    pointer-events: auto;
+    min-width: 0;
+    min-height: 76px;
+    padding: 10px 8px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+
+    border: 1px solid rgba(145, 111, 59, 0.55);
+    border-radius: 10px;
+
+    background: rgba(250, 243, 224, 0.94);
+    color: #263b2b;
+
+    box-shadow: 0 4px 12px rgba(34, 29, 17, 0.18);
+
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+
+    transition:
+        transform 180ms ease,
+        background 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.action-button:hover {
+    background: #fff9e9;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(34, 29, 17, 0.23);
+}
+
+.action-button:active {
+    transform: scale(0.97);
+}
+
+.button-icon {
+    font-size: 21px;
+    line-height: 1;
+}
+
+.button-title {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.button-description {
+    font-size: 10px;
+    line-height: 1.3;
+    opacity: 0.78;
+}
+
+/* Evita que la zona central invada el lomo */
+.left-controls {
+    left: 50%;
+}
+
+.right-controls {
+    left: 50%;
+}
+
+/* =========================================
+   TABLET HORIZONTAL
+========================================= */
+
+@media screen and (orientation: landscape) and (max-height: 900px) {
+    .page-controls {
+        bottom: 6%;
+        width: 84%;
+        gap: 10px;
+    }
+
+    .action-button {
+        min-height: 68px;
+        padding: 8px 6px;
+    }
+
+    .button-icon {
+        font-size: 19px;
+    }
+
+    .button-title {
+        font-size: 12px;
+    }
+
+    .button-description {
+        font-size: 9px;
+    }
+}
+
+/* Tablets con espacio vertical más reducido */
+@media screen and (orientation: landscape) and (max-height: 650px) {
+    .page-controls {
+        bottom: 4%;
+        width: 86%;
+        gap: 7px;
+    }
+
+    .action-button {
+        min-height: 55px;
+        padding: 5px;
+    }
+
+    .button-icon {
+        font-size: 16px;
+    }
+
+    .button-description {
+        display: none;
+    }
+}
+
+/* Pantallas táctiles */
+.action-button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+/* =====================================
+   VENTANA GLOBAL DINOMUNDO
+===================================== */
+
+#interaction-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    z-index: 2147483647 !important;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.78);
+
+    overflow-y: auto;
+}
+
+#interaction-overlay.active {
+  
+    display: flex !important;
+}
+
+#interaction-overlay .interaction-window {
+    position: relative;
+    width: min(850px, 92vw);
+    max-height: 90vh;
+    padding: 35px;
+    overflow-y: auto;
+    background: #f2e5c9;
+    border: 4px solid #89643a;
+    border-radius: 16px;
+
+    box-shadow: 0 25px 70px rgba(0,0,0,.5);
+}
+
+#interaction-overlay .close-interaction {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+
+    border: none;
+    background: transparent;
+
+    color: #34402e;
+    font-size: 30px;
+
+    cursor: pointer;
+}
+
+
+.modal-kicker {
+    color: #9b7542;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.interaction-window h2 {
+    margin: 10px 35px 15px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 38px);
+}
+
+/* =========================================
+   ESQUELETO
+========================================= */
+
+.skeleton-content {
+    text-align: center;
+}
+
+.skeleton-image {
+    display: block;
+    width: 100%;
+    max-height: 430px;
+    object-fit: contain;
+    margin: 15px auto;
+    border-radius: 10px;
+}
+
+.skeleton-content p {
+    max-width: 680px;
+    margin: 15px auto 0;
+    line-height: 1.7;
+    text-align: left;
+}
+
+/* =========================================
+   COMPARACIÓN DE TAMAÑO
+========================================= */
+
+/* =====================================
+   COMPARACIÓN DE TAMAÑO - IMAGEN FIJA
+===================================== */
+
+.size-content {
+    text-align: center;
+}
+
+.size-intro {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.size-image {
+    display: block;
+
+    width: 100%;
+    max-width: 760px;
+    max-height: 440px;
+
+    object-fit: contain;
+
+    margin: 15px auto;
+
+    border-radius: 12px;
+    background: #e5d8b8;
+}
+
+.size-fact {
+    max-width: 680px;
+    margin: 20px auto 0;
+
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* TABLET HORIZONTAL */
+
+@media (orientation: landscape) and (max-height: 650px) {
+
+    .size-image {
+        max-height: 300px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE PARA TABLET HORIZONTAL
+========================================= */
+
+@media (orientation: landscape) and (max-height: 650px) {
+    .interaction-window {
+        max-height: 94vh;
+        padding: 20px 28px;
+    }
+
+    .size-scene {
+        min-height: 210px;
+        margin: 12px auto;
+    }
+
+    .size-dinosaur {
+        max-height: 170px;
+    }
+
+    .human-comparison svg {
+        height: 105px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .size-dinosaur,
+    .human-comparison {
+        animation: none;
+    }
+}
+
+
+/* VENTANA EMERGENTE: COMPARACIÓN DE TAMAÑO */
+
+.size-content {
+    width: 100%;
+    text-align: center;
+    color: #263238;
+}
+
+.size-content h2 {
+    margin: 10px 0;
+    font-size: clamp(21px, 3vw, 30px);
+    color: #49351f;
+}
+
+.size-intro {
+    margin: 8px 0 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.size-image-container {
+    width: 100%;
+    height: min(48vh, 380px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #e9dfc9;
+    border-radius: 14px;
+    padding: 8px;
+}
+
+
+.size-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.size-fact {
+    max-width: 650px;
+    margin: 12px auto 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.size-fact strong {
+    color: #a65b26;
+}
+
+@media (max-height: 650px) {
+    #interaction-overlay .interaction-window {
+        max-height: 94vh;
+        padding: 15px 22px;
+    }
+
+    .size-image-container {
+        height: 38vh;
+    }
+} 
+
+
+/* CORRECCIÓN GLOBAL DEL MODAL DINOMUNDO */
+
+body > #interaction-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 2147483647 !important;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.82);
+}
+
+body > #interaction-overlay.active {
+    display: flex !important;
+}
+
+body > #interaction-overlay .interaction-window {
+    position: relative;
+    width: min(850px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px;
+    background: #f2e5c9;
+    border: 4px solid #89643a;
+    border-radius: 16px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================
+   ESQUELETO DEL ALLOSAURUS
+========================================= */
+
+.skeleton-content {
+    width: 100%;
+    text-align: center;
+    color: #283326;
+}
+
+.skeleton-content h2 {
+    margin: 10px 0;
+    color: #49351f;
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 3vw, 32px);
+}
+
+.skeleton-intro {
+    max-width: 650px;
+    margin: 10px auto 18px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.skeleton-image-container {
+    width: 100%;
+    height: min(45vh, 360px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow: hidden;
+    background: #e9dfc9;
+    border: 1px solid #c5b28e;
+    border-radius: 14px;
+}
+
+.skeleton-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.skeleton-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+    text-align: left;
+}
+
+.skeleton-fact {
+    padding: 12px;
+    background: #e9dfc9;
+    border-radius: 9px;
+}
+
+.skeleton-fact strong {
+    color: #805b32;
+    font-size: 13px;
+}
+
+.skeleton-fact p {
+    margin: 7px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    .skeleton-facts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-height: 650px) {
+    .skeleton-image-container {
+        height: 35vh;
+    }
+}
+
+/* =========================================
+   ANKYLOSAURUS · ESCENA PANORÁMICA
+========================================= */
+
+.ankylosaurus-page .spread-art {
+    background-image: url("../assets/ankylosaurus.jpg");
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+}
+
+.ankylosaurus-page.left-page .spread-art {
+    background-position: left center;
+}
+
+.ankylosaurus-page.right-page .spread-art {
+    background-position: right center;
+}
+
+/* =========================================
+   ANKYLOSAURUS · DEGRADADO PERSONALIZADO
+========================================= */
+
+/* Reducimos la intensidad del degradado izquierdo */
+.ankylosaurus-page.left-page .paper-wash {
+    background: linear-gradient(
+        90deg,
+        rgba(242, 229, 199, 0) 0%,
+        rgba(242, 229, 199, 0) 25%,
+        rgba(242, 229, 199, 0.18) 55%,
+        transparent 80%
+    );
+}
+
+/* Reducimos la intensidad del degradado derecho */
+.ankylosaurus-page.right-page .paper-wash {
+    background: linear-gradient(
+        270deg,
+        rgba(242, 229, 199, 0.88) 0%,
+        rgba(242, 229, 199, 0.62) 25%,
+        rgba(242, 229, 199, 0.18) 55%,
+        transparent 80%
+    );
+}
+
+
+/* =========================================
+   ANKYLOSAURUS · LEGIBILIDAD EDITORIAL
+========================================= */
+
+/* Panel izquierdo */
+.ankylosaurus-page .page-content {
+    color: #263629;
+}
+
+/* Títulos */
+.ankylosaurus-page .page-content h2 {
+    color: #243b2c;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.65);
+}
+
+/* Texto descriptivo */
+.ankylosaurus-page .lead {
+    color: #27502e;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.65);
+}
+
+/* Etiquetas de datos */
+.ankylosaurus-page .fact-label {
+    color: #0c0c00;
+}
+
+/* Valores */
+.ankylosaurus-page .fact strong {
+    color: #002706;
+}
+
+/* Fichas informativas */
+.ankylosaurus-page .fact {
+    background: rgba(245, 235, 211, 0.164);
+    border-radius: 4px;
+    padding: 8px 10px;
+    border-left: 3px solid #8c7047;
+}
+
+/* Fichas de la página derecha */
+.ankylosaurus-page.content-right .fact {
+    border-left: 0;
+    border-right: 3px solid #8c7047;
+}
+
+/* Nota inferior */
+.ankylosaurus-page .small-note {
+    background: rgba(245, 235, 211, 0.94);
+    color: #263629;
+    border: 1px solid #b69b70;
+}
+
+.ankylosaurus-page .fact-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
