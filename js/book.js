@@ -1,9 +1,11 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const bookElement = document.getElementById("book");
+    const bookStage = document.querySelector(".book-stage");
 
-    if (!bookElement) {
-        console.error("DINOMUNDO: no se encontró el libro.");
+    if (!bookElement || !bookStage) {
+        console.error("DINOMUNDO: no se encontró el contenedor del libro.");
         return;
     }
 
@@ -13,8 +15,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const pageFlip = new St.PageFlip(bookElement, {
+
         width: 550,
         height: 680,
+
         size: "stretch",
 
         minWidth: 280,
@@ -23,17 +27,24 @@ document.addEventListener("DOMContentLoaded", () => {
         minHeight: 360,
         maxHeight: 760,
 
-        usePortrait: false,
-        flippingTime: 1200,
+        /* Permite cambiar entre una y dos páginas */
+        usePortrait: true,
 
-        maxShadowOpacity: 0.6,
+        flippingTime: 1000,
+
+        maxShadowOpacity: 0.5,
         drawShadow: true,
+
         showCover: true,
 
         startPage: 0,
+
         mobileScrollSupport: false,
+
         swipeDistance: 30,
+
         autoSize: true
+
     });
 
     pageFlip.loadFromHTML(
@@ -42,6 +53,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.dinomundoBook = pageFlip;
 
-    console.log("DINOMUNDO: libro 3D iniciado.");
+    console.log("DINOMUNDO: libro responsive iniciado.");
+
+    console.log(
+        "Orientación inicial:",
+        pageFlip.getOrientation()
+    );
 
 });
