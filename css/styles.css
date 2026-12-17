@@ -1281,3 +1281,887 @@ body > #interaction-overlay .interaction-window {
         font-size: 9px;
     }
 }
+
+/* =====================================
+   APATOSAURUS - CAPÍTULO 03
+===================================== */
+
+.apatosaurus-page .spread-art {
+    background-image: url("../assets/apatosaurus.jpg");
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+}
+
+.apatosaurus-page.left-page .spread-art {
+    background-position: left center;
+}
+
+.apatosaurus-page.right-page .spread-art {
+    background-position: right center;
+}
+
+.apatosaurus-page.left-page .paper-wash {
+    background: linear-gradient(
+        90deg,
+        rgba(242, 229, 199, 0.082) 0%,
+        rgba(242, 229, 199, 0.075) 45%,
+        rgba(242, 229, 199, 0.034) 100%
+    );
+}
+
+.apatosaurus-page.right-page .paper-wash {
+    background: linear-gradient(
+        270deg,
+        rgba(242, 229, 199, 0.88) 0%,
+        rgba(242, 229, 199, 0.192) 35%,
+        rgba(242, 229, 199, 0.089) 100%
+    );
+}
+
+.apatosaurus-page .page-content {
+    color: #3b3325;
+}
+
+.apatosaurus-page .page-content h2 {
+    color: #594326;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.7);
+}
+
+.apatosaurus-page .lead {
+    color: #594a32;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.7);
+}
+
+.apatosaurus-page .fact-label {
+    color: #544126;
+}
+
+.apatosaurus-page .fact strong {
+    color: #332817;
+}
+
+.apatosaurus-page .fact {
+    background: rgba(245, 235, 211, 0.45);
+    border-left: 3px solid #987b4c;
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+
+.apatosaurus-page .content-right .fact {
+    border-left: 0;
+    border-right: 3px solid #987b4c;
+}
+
+.apatosaurus-page .fact-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.apatosaurus-page .chapter-number {
+    color: #80633a;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   BRACHIOSAURUS - CAPÍTULO 04
+===================================== */
+
+.brachiosaurus-page .spread-art {
+    background-image: url("../assets/brachiosaurus.jpg");
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+}
+
+.brachiosaurus-page.left-page .spread-art {
+    background-position: left center;
+}
+
+.brachiosaurus-page.right-page .spread-art {
+    background-position: right center;  
+}
+
+.brachiosaurus-page.left-page .paper-wash {
+    background: linear-gradient(
+        90deg,
+        rgba(242, 229, 199, 0.726) 0%,
+        rgba(242, 229, 199, 0.288) 45%,
+        rgba(242, 229, 199, 0.062) 100%
+    );
+}
+
+.brachiosaurus-page.right-page .paper-wash {
+    background: linear-gradient(
+        270deg,
+        rgba(242, 229, 199, 0.192) 0%,
+        rgba(242, 229, 199, 0.123) 35%,
+        rgba(242, 229, 199, 0) 100%
+    );
+}
+
+.brachiosaurus-page .page-content {
+    color: #393126;
+}
+
+.brachiosaurus-page .page-content h2 {
+    color: #271c10;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.7);
+}
+
+.brachiosaurus-page .lead {
+    color: #16120c;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.7);
+}
+
+.brachiosaurus-page .fact-label {
+    color: #72532d;
+}
+
+.brachiosaurus-page .fact strong {
+    color: #352817;
+}
+
+.brachiosaurus-page .fact {
+    background: rgba(245, 235, 211, 0.45);
+    border-left: 3px solid #a17b43;
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+
+.brachiosaurus-page .content-right .fact {
+    border-left: 0;
+    border-right: 3px solid #a17b43;
+}
+
+.brachiosaurus-page .fact-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.brachiosaurus-page .chapter-number {
+    color: #1b1308;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+/* ========================================= */
+/* DINOSAURIO 05: PARASAUROLOPHUS */
+/* IDENTIDAD VISUAL */
+/* ========================================= */
+
+.parasaurolophus-page .spread-art {
+    background-image: url("../assets/parasaurolophus.jpg");
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+}
+
+.parasaurolophus-page.left-page .spread-art {
+    background-position: left center;
+}
+
+.parasaurolophus-page.right-page .spread-art {
+    background-position: right center;
+}
+
+
+/* ========================================= */
+/* ILUMINACIÓN Y PAPEL */
+/* ========================================= */
+
+.parasaurolophus-page.left-page .paper-wash {
+    background: linear-gradient(
+        90deg,
+        rgba(242, 229, 199, 0.76) 0%,
+        rgba(242, 229, 199, 0.219) 35%,
+        rgba(242, 229, 199, 0.062) 100%
+    );
+}
+
+.parasaurolophus-page.right-page .paper-wash {
+    background: linear-gradient(
+        270deg,
+        rgba(242, 229, 199, 0.062) 0%,
+        rgba(242, 229, 199, 0.082) 35%,
+        rgba(242, 229, 199, 0) 100%
+    );
+}
+
+
+/* ========================================= */
+/* TIPOGRAFÍA */
+/* ========================================= */
+
+.parasaurolophus-page .page-content {
+    color: #344137;
+}
+
+.parasaurolophus-page .page-content h2 {
+    color: #294b36;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.75);
+}
+
+.parasaurolophus-page .lead {
+    color: #31422f;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.75);
+}
+
+.parasaurolophus-page .chapter-number {
+    color: #2c2314;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+
+/* ========================================= */
+/* FICHAS INFORMATIVAS */
+/* ========================================= */
+
+.parasaurolophus-page .fact-label {
+    color: #64734b;
+}
+
+.parasaurolophus-page .fact strong {
+    color: #263b2b;
+}
+
+.parasaurolophus-page .fact {
+    background: rgba(245, 235, 211, 0.48);
+    border-left: 3px solid #8c9a65;
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+
+.parasaurolophus-page .content-right .fact {
+    border-left: 0;
+    border-right: 3px solid #8c9a65;
+}
+
+
+/* ========================================= */
+/* DISTRIBUCIÓN DE INFORMACIÓN */
+/* ========================================= */
+
+.parasaurolophus-page .fact-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+
+/* ========================================= */
+/* NOTAS INFORMATIVAS */
+/* ========================================= */
+
+.parasaurolophus-page .small-note {
+    background: rgba(245, 235, 211, 0.92);
+    color: #344137;
+    border: 1px solid #a6a77c;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+
+/* ========================================= */
+/* CONTROLES */
+/* ========================================= */
+
+.parasaurolophus-page .action-button {
+    border-color: #77875c;
+}
+
+.parasaurolophus-page .action-button:hover {
+    background: #526b48;
+    color: #fff8e8;
+    border-color: #526b48;
+}
+
+
+/* ========================================= */
+/* DINOSAURIO 06: SPINOSAURUS */
+/* IDENTIDAD VISUAL */
+/* ========================================= */
+
+.spinosaurus-page .spread-art {
+    background-image: url("../assets/spinosaurus.jpg");
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+}
+
+.spinosaurus-page.left-page .spread-art {
+    background-position: left center;
+}
+
+.spinosaurus-page.right-page .spread-art {
+    background-position: right center;
+}
+
+
+/* ========================================= */
+/* ILUMINACIÓN Y PAPEL */
+/* ========================================= */
+
+.spinosaurus-page.left-page .paper-wash {
+    background: linear-gradient(
+        90deg,
+        rgba(242, 229, 199, 0.151) 0%,
+        rgba(242, 229, 199, 0.075) 35%,
+        rgba(242, 229, 199, 0) 100%
+    );
+}
+
+.spinosaurus-page.right-page .paper-wash {
+    background: linear-gradient(
+        270deg,
+        rgba(242, 229, 199, 0.92) 0%,
+        rgba(242, 229, 199, 0.377) 35%,
+        rgba(242, 229, 199, 0.041) 100%
+    );
+}
+
+
+/* ========================================= */
+/* TIPOGRAFÍA */
+/* ========================================= */
+
+.spinosaurus-page .page-content {
+    color: #303b36;
+}
+
+.spinosaurus-page .page-content h2 {
+    color: #0e3d37;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.75);
+}
+
+.spinosaurus-page .lead {
+    color: #2a3d38;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.75);
+}
+
+.spinosaurus-page .chapter-number {
+    color: #44341e;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+
+/* ========================================= */
+/* FICHAS INFORMATIVAS */
+/* ========================================= */
+
+.spinosaurus-page .fact-label {
+    color: #58756b;
+}
+
+.spinosaurus-page .fact strong {
+    color: #263e38;
+}
+
+.spinosaurus-page .fact {
+    background: rgba(245, 235, 211, 0.48);
+    border-left: 3px solid #64877b;
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+
+.spinosaurus-page .content-right .fact {
+    border-left: 0;
+    border-right: 3px solid #64877b;
+}
+
+
+/* ========================================= */
+/* DISTRIBUCIÓN DE INFORMACIÓN */
+/* ========================================= */
+
+.spinosaurus-page .fact-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+
+/* ========================================= */
+/* NOTAS INFORMATIVAS */
+/* ========================================= */
+
+.spinosaurus-page .small-note {
+    background: rgba(245, 235, 211, 0.92);
+    color: #303b36;
+    border: 1px solid #8ba398;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+
+/* ========================================= */
+/* CONTROLES DE INTERACCIÓN */
+/* ========================================= */
+
+.spinosaurus-page .action-button {
+    border-color: #64877b;
+}
+
+.spinosaurus-page .action-button:hover {
+    background: #315c52;
+    color: #fff8e8;
+    border-color: #315c52;
+}
+
+
+/* ========================================= */
+/* DINOMUNDO · STEGOSAURUS */
+/* PALETA: OLIVA · ARENA · BRONCE */
+/* ========================================= */
+
+.stegosaurus-page .spread-art {
+    background-image: url("../assets/stegosaurus.jpg");
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+}
+
+.stegosaurus-page.left-page .spread-art {
+    background-position: left center;
+}
+
+.stegosaurus-page.right-page .spread-art {
+    background-position: right center;
+}
+
+/* VELO DE PAPEL */
+
+.stegosaurus-page.left-page .paper-wash {
+    background: linear-gradient(
+        90deg,
+        rgba(242, 229, 199, 0.137) 0%,
+        rgba(242, 229, 199, 0.082) 35%,
+        rgba(242, 229, 199, 0.034) 100%
+    );
+}
+
+.stegosaurus-page.right-page .paper-wash {
+    background: linear-gradient(
+        270deg,
+        rgba(242, 229, 199, 0.92) 0%,
+        rgba(242, 229, 199, 0.466) 35%,
+        rgba(242, 229, 199, 0.048) 100%
+    );
+}
+
+/* TIPOGRAFÍA */
+
+.stegosaurus-page .page-content {
+    color: #161a0f;
+}
+
+.stegosaurus-page .page-content h2 {
+    color: #1b2011;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.75);
+}
+
+.stegosaurus-page .lead {
+    color: #0f1309;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.75);
+}
+
+.stegosaurus-page .chapter-number {
+    color: #1d1000;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+/* FICHAS DE INFORMACIÓN */
+
+.stegosaurus-page .fact-label {
+    color: #373d16;
+}
+
+.stegosaurus-page .fact strong {
+    color: #343b29;
+}
+
+.stegosaurus-page .fact {
+    background: rgba(245, 235, 211, 0.50);
+    border-left: 3px solid #89905a;
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+
+.stegosaurus-page .content-right .fact {
+    border-left: 0;
+    border-right: 3px solid #89905a;
+}
+
+.stegosaurus-page .fact-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* NOTAS */
+
+.stegosaurus-page .small-note {
+    background: rgba(245, 235, 211, 0.93);
+    color: #34382b;
+    border: 1px solid #a6a078;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+/* BOTONES */
+
+.stegosaurus-page .action-button {
+    border-color: #89905a;
+}
+
+.stegosaurus-page .action-button:hover {
+    background: #596943;
+    color: #fff8e8;
+    border-color: #596943;
+}
+
+
+/* ==========================================
+   DINOMUNDO · TRICERATOPS
+   CAPÍTULO 08 · VERDE BOSQUE / ARENA / COBRE
+=========================================== */
+
+.triceratops-page .spread-art {
+    background-image: url("../assets/triceratops.jpg");
+    background-size: 200% 150%;
+    background-repeat: no-repeat;
+}
+
+.triceratops-page.left-page .spread-art {
+    background-position: left center;
+}
+
+.triceratops-page.right-page .spread-art {
+    background-position: right center;
+}
+
+/* CAPA DE PAPEL */
+
+.triceratops-page.left-page .paper-wash {
+    background: linear-gradient(
+        90deg,
+        rgba(239, 226, 197, 0.801) 0%,
+        rgba(239, 226, 197, 0.13) 35%,
+        rgba(239, 226, 197, 0) 100%
+    );
+}
+
+.triceratops-page.right-page .paper-wash {
+    background: linear-gradient(
+        270deg,
+        rgba(239, 226, 197, 0.93) 0%,
+        rgba(239, 226, 197, 0.623) 35%,
+        rgba(239, 226, 197, 0.034) 100%
+    );
+}
+
+/* TIPOGRAFÍA */
+
+.triceratops-page .page-content {
+    color: #34392e;
+}
+
+.triceratops-page .page-content h2 {
+    color: #033300;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.8);
+}
+
+.triceratops-page .lead {
+    color: #241609;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.8);
+}
+
+.triceratops-page .chapter-number {
+    color: #382410;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+/* FICHAS INFORMATIVAS */
+
+.triceratops-page .fact {
+    background: rgba(244, 233, 207, 0.55);
+    border-left: 3px solid #71845a;
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+
+.triceratops-page .content-right .fact {
+    border-left: 0;
+    border-right: 3px solid #354422;
+}
+
+.triceratops-page .fact-label {
+    color: #2a2e1a;
+}
+
+.triceratops-page .fact strong {
+    color: #354633;
+}
+
+.triceratops-page .fact-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* BOTONES */
+
+.triceratops-page .action-button {
+    border-color: #71845a;
+}
+
+.triceratops-page .action-button:hover {
+    background: #496347;
+    color: #fff8e8;
+    border-color: #496347;
+}
+
+/* NOTAS Y DETALLES */
+
+.triceratops-page .small-note {
+    background: rgba(244, 233, 207, 0.93);
+    color: #34392e;
+    border: 1px solid #aa8b61;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+
+/* ==========================================
+   DINOMUNDO · TYRANNOSAURUS REX
+   CAPÍTULO 09 · CARBÓN / ÓXIDO / DORADO
+=========================================== */
+
+.tyrannosaurus-page .spread-art {
+    background-image: url("../assets/tyrannosaurus.jpg");
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+}
+
+.tyrannosaurus-page.left-page .spread-art {
+    background-position: left center;
+}
+
+.tyrannosaurus-page.right-page .spread-art {
+    background-position: right center;
+}
+
+/* CAPA DE PAPEL */
+
+.tyrannosaurus-page.left-page .paper-wash {
+    background: linear-gradient(
+        90deg,
+        rgba(231, 216, 187, 0.74) 0%,
+        rgba(231, 216, 187, 0.253) 35%,
+        rgba(231, 216, 187, 0.034) 100%
+    );
+}
+
+.tyrannosaurus-page.right-page .paper-wash {
+    background: linear-gradient(
+        270deg,
+        rgba(231, 216, 187, 0) 0%,
+        rgba(231, 216, 187, 0) 35%,
+        rgba(231, 216, 187, 0) 100%
+    );
+}
+
+/* TIPOGRAFÍA */
+
+.tyrannosaurus-page .page-content {
+    color: #302d29;
+}
+
+.tyrannosaurus-page .page-content h2 {
+    color: #612f29;
+    text-shadow: 0 1px 2px rgba(255, 245, 220, 0.8);
+}
+
+.tyrannosaurus-page .lead {
+    color: #522417;
+    text-shadow: 0 1px 2px rgba(255, 245, 220, 0.8);
+}
+
+.tyrannosaurus-page .chapter-number {
+    color: #271704;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+/* FICHAS INFORMATIVAS */
+
+.tyrannosaurus-page .fact {
+    background: rgba(239, 225, 199, 0.384);
+    border-left: 3px solid #5e3123;
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+
+.tyrannosaurus-page .content-right .fact {
+    border-left: 0;
+    border-right: 3px solid #9b5742;
+}
+
+.tyrannosaurus-page .fact-label {
+    color: #552d19;
+}
+
+.tyrannosaurus-page .fact strong {
+    color: #49332d;
+}
+
+.tyrannosaurus-page .fact-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* BOTONES */
+
+.tyrannosaurus-page .action-button {
+    border-color: #985541;
+}
+
+.tyrannosaurus-page .action-button:hover {
+    background: #713b31;
+    color: #fff5df;
+    border-color: #713b31;
+}
+
+/* NOTAS Y DETALLES */
+
+.tyrannosaurus-page .small-note {
+    background: rgba(239, 225, 199, 0.94);
+    color: #302d29;
+    border: 1px solid #a17b52;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+
+/* ==========================================
+   DINOMUNDO · VELOCIRAPTOR
+   CAPÍTULO 10 · ARENA / OLIVA / COBRE
+=========================================== */
+
+.velociraptor-page .spread-art {
+    background-image: url("../assets/velociraptor.jpg");
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+}
+
+.velociraptor-page.left-page .spread-art {
+    background-position: left center;
+}
+
+.velociraptor-page.right-page .spread-art {
+    background-position: right center;
+}
+
+/* CAPA DE PAPEL */
+
+.velociraptor-page.left-page .paper-wash {
+    background: linear-gradient(
+        90deg,
+        rgba(237, 222, 190, 0.164) 0%,
+        rgba(237, 222, 190, 0.103) 35%,
+        rgba(237, 222, 190, 0.014) 100%
+    );
+}
+
+.velociraptor-page.right-page .paper-wash {
+    background: linear-gradient(
+        270deg,
+        rgba(237, 222, 190, 0.94) 0%,
+        rgba(237, 222, 190, 0.349) 35%,
+        rgba(237, 222, 190, 0.034) 100%
+    );
+}
+
+/* TIPOGRAFÍA */
+
+.velociraptor-page .page-content {
+    color: #35352b;
+}
+
+.velociraptor-page .page-content h2 {
+    color: #2c240e;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.8);
+}
+
+.velociraptor-page .lead {
+    color: #502f17;
+    text-shadow: 0 1px 2px rgba(255, 248, 225, 0.8);
+}
+
+.velociraptor-page .chapter-number {
+    color: #41301b;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+/* FICHAS INFORMATIVAS */
+
+.velociraptor-page .fact {
+    background: rgba(242, 230, 202, 0.349);
+    border-left: 3px solid #858354;
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+
+.velociraptor-page .content-right .fact {
+    border-left: 0;
+    border-right: 3px solid #858354;
+}
+
+.velociraptor-page .fact-label {
+    color: #3f3f23;
+}
+
+.velociraptor-page .fact strong {
+    color: #3d4933;
+}
+
+.velociraptor-page .fact-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* BOTONES */
+
+.velociraptor-page .action-button {
+    border-color: #858354;
+}
+
+.velociraptor-page .action-button:hover {
+    background: #596342;
+    color: #fff8e8;
+    border-color: #596342;
+}
+
+/* NOTAS Y DETALLES */
+
+.velociraptor-page .small-note {
+    background: rgba(242, 230, 202, 0.94);
+    color: #35352b;
+    border: 1px solid #aa9063;
+    border-radius: 6px;
+    padding: 10px 12px;
+}

@@ -1,7 +1,7 @@
 
 // =============================================
 // DINOMUNDO · SISTEMA DE INTERACCIONES
-// ALLosaurus + ANKYLOSAURUS
+// ALLOSAURUS + ANKYLOSAURUS + APATOSAURUS
 // =============================================
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -19,7 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    // Mantener el modal directamente dentro de BODY
     if (overlay.parentElement !== document.body) {
         document.body.appendChild(overlay);
     }
@@ -106,9 +105,368 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Su cuerpo robusto podía pesar varias toneladas."
                 ]
             }
-        }
+        },
+
+        // =====================================
+        // DINOSAURIO 03: APATOSAURUS
+        // =====================================
+
+        apatosaurus: {
+
+            name: "Apatosaurus",
+
+            skeleton: {
+                title: "El esqueleto del Apatosaurus",
+                kicker: "ARCHIVO PALEONTOLÓGICO · 03",
+                intro: "Explora la estructura ósea de uno de los gigantes herbívoros que caminaron por la Tierra durante el Jurásico.",
+                image: "assets/apatosaurus-skeleton.jpg",
+                alt: "Reconstrucción del esqueleto de un Apatosaurus",
+
+                facts: [
+                    {
+                        title: "🦴 Cuello",
+                        text: "Su largo cuello estaba formado por numerosas vértebras que sostenían su enorme cabeza."
+                    },
+                    {
+                        title: "🦴 Extremidades",
+                        text: "Sus cuatro patas eran robustas y soportaban el peso de su enorme cuerpo."
+                    },
+                    {
+                        title: "🦴 Cola",
+                        text: "Su larga cola le ayudaba a mantener el equilibrio."
+                    }
+                ]
+            },
+
+             size: {
+                title: "¿Qué tan grande era el Apatosaurus?",
+                intro: "¡Prepárate para conocer a uno de los gigantes del Jurásico!",
+                image: "assets/apatosaurus-size.jpg",
+                alt: "Comparación de tamaño entre Apatosaurus y un humano",
+
+                facts: [
+                    "Podía alcanzar aproximadamente <strong>21 a 23 metros de longitud</strong>.",
+                    "¡Su enorme cuerpo podía pesar varias toneladas!"
+                ]
+            }
+        },
+
+        // =====================================
+        // DINOSAURIO 04: BRACHIOSAURUS
+        // =====================================
+
+        brachiosaurus: {
+
+            name: "Brachiosaurus",
+
+            skeleton: {
+                title: "El esqueleto del Brachiosaurus",
+                kicker: "ARCHIVO PALEONTOLÓGICO · 04",
+                intro: "Descubre la estructura ósea de uno de los dinosaurios más altos y sorprendentes del período Jurásico.",
+                image: "assets/brachiosaurus-skeleton.jpg",
+                alt: "Reconstrucción del esqueleto de un Brachiosaurus",
+
+                facts: [
+                    {
+                        title: "🦴 Cuello",
+                        text: "Su largo cuello le permitía alcanzar la vegetación situada a gran altura."
+                    },
+                    {
+                        title: "🦴 Extremidades",
+                        text: "Sus patas delanteras eran más largas que las traseras y soportaban gran parte de su cuerpo."
+                    },
+                    {
+                        title: "🦴 Cola",
+                        text: "Su larga cola contribuía al equilibrio de su enorme cuerpo."
+                    }
+                ]
+            },
+
+            size: {
+                title: "¿Qué tan grande era el Brachiosaurus?",
+                intro: "¡Conoce las dimensiones de este impresionante gigante!",
+                image: "assets/brachiosaurus-size.jpg",
+                alt: "Comparación de tamaño entre Brachiosaurus y un humano",
+
+                facts: [
+                    "Podía alcanzar aproximadamente <strong>hasta 26 metros de longitud</strong>.",
+                    "Su cuello elevado le permitía alimentarse de vegetación a gran altura."
+                ]
+            }
+        },
+
+        // =====================================
+        // DINOSAURIO 05: PARASAUROLOPHUS
+        // =====================================
+
+        parasaurolophus: {
+
+            name: "Parasaurolophus",
+
+            skeleton: {
+                title: "El esqueleto del Parasaurolophus",
+                kicker: "ARCHIVO PALEONTOLÓGICO · 05",
+                intro: "Explora la estructura ósea de este fascinante dinosaurio herbívoro, famoso por su extraordinaria cresta.",
+                image: "assets/parasaurolophus-skeleton.jpg",
+                alt: "Reconstrucción del esqueleto de un Parasaurolophus",
+
+                facts: [
+                    {
+                        title: "🦴 Cráneo y cresta",
+                        text: "Su cráneo tenía una larga cresta ósea curvada hacia atrás, una de sus características más distintivas."
+                    },
+                    {
+                        title: "🦴 Extremidades",
+                        text: "Podía desplazarse sobre dos patas y también caminar en cuatro extremidades."
+                    },
+                    {
+                        title: "🦴 Cola",
+                        text: "Su larga cola ayudaba a equilibrar su cuerpo mientras caminaba."
+                    }
+                ]
+            },
+
+            size: {
+                title: "¿Qué tan grande era el Parasaurolophus?",
+                intro: "¡Descubre las dimensiones de este extraordinario dinosaurio!",
+                image: "assets/parasaurolophus-size.jpg",
+                alt: "Comparación de tamaño entre Parasaurolophus y un humano",
+
+                
+                facts: [
+                    "Podía alcanzar aproximadamente <strong>9 a 10 metros de longitud</strong>.",
+                    "Su característica cresta podía superar el metro de longitud."
+                ]
+            }
+        },
+
+        // =====================================
+        // DINOSAURIO 06: SPINOSAURUS
+        // =====================================
+
+        spinosaurus: {
+
+            name: "Spinosaurus",
+
+            skeleton: {
+                title: "El esqueleto del Spinosaurus",
+                kicker: "ARCHIVO PALEONTOLÓGICO · 06",
+                intro: "Explora la estructura ósea de uno de los dinosaurios carnívoros más extraordinarios de la prehistoria, famoso por su enorme vela dorsal y su adaptación a ambientes acuáticos.",
+                image: "assets/spinosaurus-skeleton.jpg",
+                alt: "Reconstrucción del esqueleto de un Spinosaurus",
+
+                facts: [
+                    {
+                        title: "🦴 Cráneo",
+                        text: "Su largo hocico y sus dientes cónicos estaban adaptados para capturar presas, especialmente peces."
+                    },
+                    {
+                        title: "🦴 Vela dorsal",
+                        text: "Las prolongaciones de sus vértebras formaban una estructura alta y distintiva sobre su espalda."
+                    },
+                    {
+                        title: "🦴 Extremidades y cola",
+                        text: "Su anatomía muestra adaptaciones particulares relacionadas con su forma de vida en ambientes acuáticos."
+                    }
+                ]
+            },
+
+            size: {
+                title: "¿Qué tan grande era el Spinosaurus?",
+                intro: "¡Descubre las dimensiones de uno de los gigantes más fascinantes del Cretácico!",
+
+                image: "assets/spinosaurus-size.jpg",
+                alt: "Comparación de tamaño entre Spinosaurus y un humano",
+
+                facts: [
+                    "Algunas estimaciones sitúan su longitud por encima de <strong>14 metros</strong>.",
+                    "Su enorme vela dorsal y su largo cráneo lo distinguían de otros grandes dinosaurios carnívoros."
+                ]
+            }
+        },
+    // =====================================
+        // DINOSAURIO 07: STEGOSAURUS
+        // =====================================
+
+        stegosaurus: {
+
+            name: "Stegosaurus",
+
+            skeleton: {
+                title: "El esqueleto del Stegosaurus",
+                kicker: "ARCHIVO PALEONTOLÓGICO · 07",
+                intro: "Explora la estructura ósea de uno de los dinosaurios herbívoros más reconocibles del Jurásico, famoso por sus placas dorsales y su poderosa cola.",
+                image: "assets/stegosaurus-skeleton.jpg",
+                alt: "Reconstrucción del esqueleto de un Stegosaurus",
+
+                facts: [
+                    {
+                        title: "🦴 Cráneo",
+                        text: "Tenía una cabeza pequeña y un hocico adaptado para alimentarse de vegetación."
+                    },
+                    {
+                        title: "🦴 Placas dorsales",
+                        text: "Dos filas de placas óseas recorrían su espalda desde el cuello hasta la cola."
+                    },
+                    {
+                        title: "🦴 Cola y púas",
+                        text: "Su cola terminaba en cuatro largas púas óseas que podían utilizarse para defenderse."
+                    }
+                ]
+            },
+
+            size: {
+                title: "¿Qué tan grande era el Stegosaurus?",
+                intro: "¡Descubre las dimensiones de este impresionante dinosaurio acorazado!",
+
+                image: "assets/stegosaurus-size.jpg",
+                alt: "Comparación de tamaño entre Stegosaurus y un humano",
+
+                facts: [
+                    "Podía alcanzar aproximadamente <strong>9 metros de longitud</strong>.",
+                    "Su cuerpo podía pesar alrededor de <strong>4 a 5 toneladas</strong>."
+                ]
+            }
+        },
+
+
+triceratops: {
+    name: "Triceratops",
+
+    skeleton: {
+        title: "El esqueleto del Triceratops",
+        kicker: "ARCHIVO PALEONTOLÓGICO · 08",
+
+        intro: "Explora la estructura ósea de uno de los dinosaurios herbívoros más reconocibles del Cretácico. Su enorme cráneo, sus tres cuernos y su característica gola lo convertían en un animal extraordinario.",
+
+        image: "assets/triceratops-skeleton.jpg",
+        alt: "Reconstrucción del esqueleto de un Triceratops",
+
+        facts: [
+            {
+                title: "🦴 Cráneo",
+                text: "Poseía uno de los cráneos más grandes entre los animales terrestres conocidos. Su cabeza podía superar los dos metros de longitud."
+            },
+            {
+                title: "🦴 Tres cuernos",
+                text: "Tenía dos grandes cuernos sobre los ojos y uno más pequeño sobre la nariz, posiblemente utilizados para defenderse y exhibirse."
+            },
+            {
+                title: "🦴 Gola ósea",
+                text: "La estructura que sobresalía detrás de su cabeza protegía parte del cuello y pudo tener también una función de exhibición."
+            }
+        ]
+    },
+
+    size: {
+        title: "¿Qué tan grande era el Triceratops?",
+
+        intro: "¡Descubre las dimensiones de este impresionante dinosaurio de tres cuernos!",
+
+        image: "assets/triceratops-size.png",
+        alt: "Comparación de tamaño entre Triceratops y un ser humano",
+
+        facts: [
+            "Podía alcanzar aproximadamente <strong>9 metros de longitud</strong>.",
+            "Su peso podía llegar a unas <strong>6 a 12 toneladas</strong>, dependiendo del ejemplar."
+        ]
+    }
+},
+
+
+tyrannosaurus: {
+    name: "Tyrannosaurus rex",
+
+    skeleton: {
+        title: "El esqueleto del Tyrannosaurus rex",
+        kicker: "ARCHIVO PALEONTOLÓGICO · 09",
+
+        intro: "Explora la estructura ósea de uno de los mayores depredadores terrestres de todos los tiempos. Su enorme cráneo, sus poderosas patas traseras y su larga cola formaban una anatomía impresionante.",
+
+        image: "assets/tyrannosaurus-skeleton.jpg",
+        alt: "Reconstrucción del esqueleto de un Tyrannosaurus rex",
+
+        facts: [
+            {
+                title: "🦴 Cráneo y mandíbula",
+                text: "Su enorme cráneo tenía una mandíbula poderosa y dientes robustos, adaptados para sujetar y desgarrar carne."
+            },
+            {
+                title: "🦴 Extremidades",
+                text: "Sus patas traseras eran fuertes y sostenían su enorme cuerpo. Sus brazos eran cortos y tenían dos dedos."
+            },
+            {
+                title: "🦴 Columna y cola",
+                text: "Su larga cola ayudaba a mantener el equilibrio mientras caminaba y se desplazaba."
+            }
+        ]
+    },
+
+    size: {
+        title: "¿Qué tan grande era el Tyrannosaurus rex?",
+
+        intro: "¡Descubre las dimensiones de uno de los depredadores terrestres más grandes de la historia!",
+
+        image: "assets/tyrannosaurus-size.jpg",
+        alt: "Comparación de tamaño entre Tyrannosaurus rex y un ser humano",
+
+        facts: [
+            "Podía alcanzar aproximadamente <strong>12 a 13 metros de longitud</strong>.",
+            "Algunos ejemplares podían pesar alrededor de <strong>8 a 10 toneladas</strong>."
+        ]
+    }
+},
+
+
+velociraptor: {
+    name: "Velociraptor",
+
+    skeleton: {
+        title: "El esqueleto del Velociraptor",
+        kicker: "ARCHIVO PALEONTOLÓGICO · 10",
+
+        intro: "Explora la estructura ósea de uno de los pequeños dinosaurios carnívoros más fascinantes del Cretácico. Su cuerpo ligero, su larga cola y sus extremidades adaptadas para la locomoción lo convertían en un cazador ágil.",
+
+        image: "assets/velociraptor-skeleton.jpg",
+        alt: "Reconstrucción del esqueleto de un Velociraptor",
+
+        facts: [
+            {
+                title: "🦴 Cráneo",
+                text: "Tenía un cráneo alargado y un hocico con dientes afilados, adecuados para capturar y sujetar presas."
+            },
+            {
+                title: "🦴 Garra característica",
+                text: "En el segundo dedo de cada pata trasera tenía una gran garra curva que podía mantener levantada al caminar."
+            },
+            {
+                title: "🦴 Cola y extremidades",
+                text: "Su larga cola ayudaba a estabilizar el cuerpo, mientras sus patas traseras estaban adaptadas para correr."
+            }
+        ]
+    },
+
+    size: {
+        title: "¿Qué tan grande era el Velociraptor?",
+
+        intro: "¡Descubre el tamaño real de este pequeño cazador del Cretácico!",
+
+        image: "assets/velociraptor-size.jpg",
+        alt: "Comparación de tamaño entre Velociraptor y un ser humano",
+
+        facts: [
+            "Podía alcanzar aproximadamente <strong>2 metros de longitud</strong>, contando su cola.",
+            "Su altura hasta la cadera era cercana a <strong>50 centímetros</strong> y su peso rondaba los 15 a 20 kilogramos."
+        ]
+    }
+},
+
+
+
+        
 
     };
+
 
     // =========================================
     // 3. FUNCIONES GENERALES DEL MODAL
@@ -139,7 +497,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // =========================================
-    // 4. GENERAR VENTANA DE ESQUELETO
+    // 4. VENTANA DE ESQUELETO
     // =========================================
 
     function showSkeleton(dino) {
@@ -183,7 +541,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =========================================
-    // 5. GENERAR VENTANA DE TAMAÑO
+    // 5. VENTANA DE TAMAÑO
     // =========================================
 
     function showSize(dino) {
@@ -223,6 +581,20 @@ document.addEventListener("DOMContentLoaded", () => {
         `);
     }
 
+
+// =========================================
+// 6. DETENER TODOS LOS AUDIOS
+// =========================================
+
+function stopAllAudios() {
+
+    document.querySelectorAll("audio").forEach(audio => {
+        audio.pause();
+        audio.currentTime = 0;
+    });
+
+}
+
     // =========================================
     // 6. REPRODUCIR SONIDO
     // =========================================
@@ -256,6 +628,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+
     // =========================================
     // 7. CONECTAR TODOS LOS BOTONES
     // =========================================
@@ -272,8 +645,6 @@ document.addEventListener("DOMContentLoaded", () => {
             event.stopPropagation();
 
             const action = button.dataset.modal;
-
-            // Si no se especifica especie, usar Allosaurus
             const species = button.dataset.dino || "allosaurus";
 
             const dino = dinosaurs[species];
@@ -283,25 +654,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            // SONIDO
             if (action === "sound") {
                 await playSound(species);
                 return;
             }
 
-            // ESQUELETO
             if (action === "skeleton") {
                 showSkeleton(dino);
                 return;
             }
 
-            // TAMAÑO
             if (action === "size") {
                 showSize(dino);
                 return;
             }
 
-            // DESAFÍO
             if (action === "quiz") {
                 console.log(`DINOMUNDO: desafío de ${dino.name} reservado.`);
                 return;
@@ -311,6 +678,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    console.log("DINOMUNDO: interacciones listas.");
+    console.log("DINOMUNDO: tres especies registradas. Interacciones listas.");
 
 });

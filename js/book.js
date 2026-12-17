@@ -47,17 +47,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    pageFlip.loadFromHTML(
-        document.querySelectorAll("#book .page")
-    );
+    
+pageFlip.loadFromHTML(
+    document.querySelectorAll("#book .page")
+);
 
-    window.dinomundoBook = pageFlip;
+// =========================================
+// DETENER AUDIOS AL CAMBIAR DE PÁGINA
+// =========================================
 
-    console.log("DINOMUNDO: libro responsive iniciado.");
+pageFlip.on("flip", () => {
 
-    console.log(
-        "Orientación inicial:",
-        pageFlip.getOrientation()
-    );
+    document.querySelectorAll("audio").forEach(audio => {
+
+        audio.pause();
+        audio.currentTime = 0;
+
+    });
+
+});
+
+window.dinomundoBook = pageFlip;
+
 
 });
