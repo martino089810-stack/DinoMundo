@@ -475,7 +475,203 @@ velociraptor: {
     function openModal(html) {
         content.innerHTML = html;
         overlay.classList.add("active");
+        activateImageZoom();
+
     }
+
+    // =========================================
+// ZOOM PARA IMÁGENES DE ESQUELETO Y TAMAÑO
+// =========================================
+
+function activateImageZoom() {
+
+    const containers = content.querySelectorAll(
+        ".skeleton-image-container, .size-image-container"
+    );
+
+    containers.forEach(container => {
+
+        const img = container.querySelector("img");
+
+        if (!img) return;
+
+        let scale = 1;
+        let x = 0;
+        let y = 0;
+
+        let startX = 0;
+        let startY = 0;
+
+        let dragging = false;
+        let pointers = new Map();
+        let pinchStartDistance = 0;
+        let pinchStartScale = 1;
+
+        const toolbar = document.createElement("div");
+        toolbar.className = "zoom-toolbar";
+
+        toolbar.innerHTML = `
+            <button type="button" data-zoom="out" aria-label="Alejar">−</button>
+            <button type="button" data-zoom="reset" aria-label="Restablecer zoom">⟲</button>
+            <button type="button" data-zoom="in" aria-label="Acercar">+</button>
+        `;
+
+        container.appendChild(toolbar);
+
+        container.classList.add("zoom-enabled");
+
+        function render() {
+            img.style.transform =
+                `translate(${x}px, ${y}px) scale(${scale})`;
+
+            container.classList.toggle("is-zoomed", scale > 1);
+        }
+
+        function reset() {
+            scale = 1;
+            x = 0;
+            y = 0;
+            render();
+        }
+
+        function changeZoom(amount) {
+            scale = Math.max(1, Math.min(4, scale + amount));
+
+            if (scale === 1) {
+                x = 0;
+                y = 0;
+            }
+
+            render();
+        }
+
+        toolbar.addEventListener("click", event => {
+            event.stopPropagation();
+
+            const button = event.target.closest("button");
+            if (!button) return;
+
+            if (button.dataset.zoom === "in") changeZoom(0.5);
+            if (button.dataset.zoom === "out") changeZoom(-0.5);
+            if (button.dataset.zoom === "reset") reset();
+        });
+
+        container.addEventListener("pointerdown", event => {
+
+            if (event.target.closest(".zoom-toolbar")) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            container.setPointerCapture(event.pointerId);
+
+            pointers.set(event.pointerId, {
+                x: event.clientX,
+                y: event.clientY
+            });
+
+            if (pointers.size === 1 && scale > 1) {
+                dragging = true;
+                startX = event.clientX - x;
+                startY = event.clientY - y;
+            }
+
+            if (pointers.size === 2) {
+                const points = Array.from(pointers.values());
+
+                pinchStartDistance = Math.hypot(
+                    points[1].x - points[0].x,
+                    points[1].y - points[0].y
+                );
+
+                pinchStartScale = scale;
+                dragging = false;
+            }
+
+        });
+
+        container.addEventListener("pointermove", event => {
+
+            if (!pointers.has(event.pointerId)) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            pointers.set(event.pointerId, {
+                x: event.clientX,
+                y: event.clientY
+            });
+
+            if (pointers.size === 2) {
+
+                const points = Array.from(pointers.values());
+
+                const distance = Math.hypot(
+                    points[1].x - points[0].x,
+                    points[1].y - points[0].y
+                );
+
+                if (pinchStartDistance > 0) {
+                    scale = Math.max(
+                        1,
+                        Math.min(
+                            4,
+                            pinchStartScale * distance / pinchStartDistance
+                        )
+                    );
+
+                    render();
+                }
+
+                return;
+            }
+
+            if (dragging && scale > 1) {
+                x = event.clientX - startX;
+                y = event.clientY - startY;
+                render();
+            }
+
+        });
+
+        function endPointer(event) {
+            pointers.delete(event.pointerId);
+
+            if (pointers.size < 2) {
+                pinchStartDistance = 0;
+            }
+
+            if (pointers.size === 0) {
+                dragging = false;
+            }
+        }
+
+        container.addEventListener("pointerup", endPointer);
+        container.addEventListener("pointercancel", endPointer);
+
+        container.addEventListener("wheel", event => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            changeZoom(event.deltaY < 0 ? 0.25 : -0.25);
+
+        }, { passive: false });
+
+        container.addEventListener("dblclick", event => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (scale > 1) {
+                reset();
+            } else {
+                changeZoom(1);
+            }
+        });
+
+        render();
+
+    });
+}
 
     function closeModal() {
         overlay.classList.remove("active");
