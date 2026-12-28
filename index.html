@@ -17,12 +17,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">DINOMUNDO</div>
-    <div class="instruction">DESLIZA O ARRASTRA UNA ESQUINA PARA PASAR LA HOJA</div>
-  </header>
-
-  <main class="book-stage">
+   <main class="book-stage">
     <div id="book">
 
       <!-- 01. PORTADA -->
@@ -33,8 +28,88 @@
           <h1>DINOMUNDO</h1>
           <p>Un viaje entre gigantes</p>
           <span class="cover-bottom">ABRE EL LIBRO Y EXPLORA</span>
+          <button class="start-exploration" id="start-exploration" type="button">
+    Iniciar exploración
+    <span>➜</span>
+</button>
         </div>
       </section>
+
+      <!-- INTRODUCCIÓN DINOMUNDO V2 -->
+<section class="page intro-page">
+
+    <div class="intro-background"></div>
+
+    <div class="intro-content">
+
+        <span class="intro-kicker">BIENVENIDO A DINOMUNDO</span>
+
+        <h2>¡La aventura comienza!</h2>
+
+        <p>
+            Hace millones de años, nuestro planeta estaba habitado
+            por criaturas extraordinarias. Gigantes que caminaban
+            por la tierra, dominaban los cielos y exploraban antiguos océanos.
+        </p>
+
+        <p>
+            Hoy tienes la oportunidad de descubrir sus secretos.
+            Prepárate para conocer sus características, escuchar sus sonidos,
+            explorar sus esqueletos y poner a prueba tus conocimientos.
+        </p>
+
+        <div class="intro-highlight">
+            ¡Abre bien los ojos! La prehistoria te espera.
+        </div>
+
+        <button class="index-open-button" id="open-dino-index" type="button">
+            📖 Consultar índice
+        </button>
+
+    </div>
+
+    <span class="page-number">DINOMUNDO · INTRODUCCIÓN</span>
+
+</section>
+
+<!-- SEGUNDA PÁGINA DE INTRODUCCIÓN -->
+<section class="page intro-page intro-page-right">
+
+    <div class="intro-background"></div>
+
+    <div class="intro-content">
+
+        <span class="intro-kicker">TU VIAJE POR LA PREHISTORIA</span>
+
+        <h2>Un mundo por descubrir</h2>
+
+        <p>
+            Desde enormes herbívoros hasta temibles depredadores,
+            cada especie tiene una historia fascinante que contar.
+        </p>
+
+        <p>
+            Explora el índice para elegir tu próximo descubrimiento
+            o avanza las páginas para recorrer nuestra enciclopedia.
+        </p>
+
+        <div class="intro-highlight">
+            Diez especies te esperan en esta primera expedición.
+        </div>
+
+        <div class="intro-guide">
+            <span>📖</span>
+            <span>¡Cada página es una nueva aventura!</span>
+        </div>
+
+    </div>
+
+    <span class="page-number">DINOMUNDO · INTRODUCCIÓN</span>
+
+</section>
+
+
+
 
       <!-- 02. ALLOSAURUS: PÁGINA IZQUIERDA -->
       <section class="page spread-page left-page">
@@ -1417,6 +1492,32 @@
     
 
     </div>
+    <!-- ÍNDICE DE ESPECIES DINOMUNDO -->
+<div class="dino-index-overlay" id="dino-index-overlay">
+
+    <section class="dino-index-window" role="dialog" aria-modal="true"
+             aria-labelledby="dino-index-title">
+
+        <button class="dino-index-close" id="close-dino-index"
+                type="button" aria-label="Cerrar índice">×</button>
+
+        <span class="intro-kicker">ENCICLOPEDIA PREHISTÓRICA</span>
+
+        <h2 id="dino-index-title">Índice de exploración</h2>
+
+        <p>Selecciona el dinosaurio que deseas conocer.</p>
+
+        <div class="dino-index-list" id="dino-index-list">
+            <!-- Los dinosaurios aparecerán automáticamente -->
+        </div>
+
+        <div class="dino-index-footer">
+            DINOMUNDO · EXPLORANDO LA PREHISTORIA
+        </div>
+
+    </section>
+
+</div>
   </main>
 
 <!-- AUDIO DEL ALLOSAURUS -->
