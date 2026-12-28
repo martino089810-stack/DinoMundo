@@ -2165,3 +2165,412 @@ body > #interaction-overlay .interaction-window {
     border-radius: 6px;
     padding: 10px 12px;
 }
+
+/* =========================================
+   DINOMUNDO V2 · EXPERIENCIA A PANTALLA COMPLETA
+========================================= */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    display: block;
+    min-height: 100dvh;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #52654a 0%,
+            #24352c 65%,
+            #14231f 100%
+        );
+}
+
+/* Ocultar encabezado anterior */
+.topbar {
+    display: none !important;
+}
+
+/* El libro ocupa toda la pantalla */
+.book-stage {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    perspective: 1800px;
+    filter: none;
+}
+
+#book {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+/* =========================================
+   PORTADA · BOTÓN DE INICIO
+========================================= */
+
+.start-exploration {
+    margin-top: 28px;
+    padding: 15px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    color: #f8edcf;
+    background: linear-gradient(135deg, #a8793d, #654525);
+    border: 2px solid #e4c17e;
+    border-radius: 40px;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: .04em;
+
+    box-shadow: 0 8px 22px #0006;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.start-exploration:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px #0008;
+}
+
+/* =========================================
+   INTRODUCCIÓN
+========================================= */
+
+.intro-page {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    color: #283326;
+    background: #f1e4c7;
+}
+
+.intro-background {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(242,229,199,.97),
+            rgba(242,229,199,.83)
+        ),
+        url("../assets/allosaurus.jpg") center / cover no-repeat;
+}
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(82%, 440px);
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.intro-kicker {
+    color: #98703d;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .22em;
+}
+
+.intro-content h2 {
+    margin: 12px 0 18px;
+    color: #293a2b;
+
+    font-family: "DM Serif Display", serif;
+    font-size: clamp(28px, 4vw, 43px);
+    line-height: 1.05;
+}
+
+.intro-content p {
+    color: #394537;
+    font-size: clamp(11px, 1.3vw, 14px);
+    font-weight: 700;
+    line-height: 1.65;
+}
+
+.intro-highlight {
+    margin-top: 10px;
+    padding: 12px 15px;
+
+    color: #654a28;
+    background: #e8d4ad;
+    border-left: 4px solid #a8793d;
+
+    font-family: "DM Serif Display", serif;
+    font-size: 16px;
+}
+
+.index-open-button {
+    margin-top: 22px;
+    padding: 12px 24px;
+
+    color: #f8edcf;
+    background: #344c35;
+    border: 1px solid #8d7448;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+
+    box-shadow: 0 5px 12px #0003;
+}
+
+/* =========================================
+   ÍNDICE EMERGENTE
+========================================= */
+
+.dino-index-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px;
+    background: rgba(9, 18, 13, .86);
+}
+
+.dino-index-overlay.active {
+    display: flex;
+}
+
+.dino-index-window {
+    position: relative;
+
+    width: min(560px, 94vw);
+    max-height: 88dvh;
+    overflow-y: auto;
+
+    padding: 30px;
+
+    color: #293528;
+    background:
+        radial-gradient(circle at top, #fff8e8, #e9d9b8);
+
+    border: 5px solid #89643a;
+    border-radius: 14px;
+
+    box-shadow: 0 25px 70px #0009;
+}
+
+.dino-index-window h2 {
+    margin: 10px 35px 8px 0;
+
+    font-family: "DM Serif Display", serif;
+    font-size: clamp(25px, 4vw, 35px);
+}
+
+.dino-index-window > p {
+    margin-bottom: 20px;
+    color: #6b604b;
+    font-size: 13px;
+}
+
+.dino-index-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+
+    color: #34402e;
+    background: transparent;
+    border: none;
+
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.dino-index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dino-index-item {
+    width: 100%;
+    padding: 12px 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #34402e;
+    background: #f5ead3;
+    border: 1px solid #c7ae81;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.dino-index-item:hover {
+    background: #e8d4ad;
+    transform: translateX(3px);
+}
+
+.dino-index-item span {
+    color: #98703d;
+    font-size: 11px;
+}
+
+.dino-index-footer {
+    margin-top: 22px;
+    color: #92764c;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .15em;
+    text-align: center;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 700px) {
+    .intro-content {
+        width: 86%;
+    }
+
+    .intro-content p {
+        line-height: 1.45;
+    }
+
+    .dino-index-window {
+        padding: 23px 18px;
+    }
+}
+/* SEGUNDA PÁGINA DE INTRODUCCIÓN */
+
+.intro-page-right .intro-background {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(242,229,199,.85),
+            rgba(242,229,199,.72)
+        ),
+        url("../assets/allosaurus.jpg") center / cover no-repeat;
+}
+
+.intro-guide {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    color: #526b42;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.intro-guide span:first-child {
+    font-size: 28px;
+}
+
+/* =========================================
+   DINOMUNDO · VISOR DE IMÁGENES CON ZOOM
+========================================= */
+
+.skeleton-image-container.zoom-enabled,
+.size-image-container.zoom-enabled {
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    isolation: isolate;
+}
+
+.skeleton-image-container.zoom-enabled:active,
+.size-image-container.zoom-enabled:active {
+    cursor: grabbing;
+}
+
+.skeleton-image-container.zoom-enabled img,
+.size-image-container.zoom-enabled img {
+    transform-origin: center center;
+    transition: transform 0.12s ease-out;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+.skeleton-image-container.is-zoomed img,
+.size-image-container.is-zoomed img {
+    transition: none;
+}
+
+.zoom-toolbar {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 10;
+
+    display: flex;
+    gap: 7px;
+    align-items: center;
+
+    padding: 6px;
+    border-radius: 12px;
+
+    background: rgba(18, 30, 25, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.zoom-toolbar button {
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+
+    background: rgba(255,255,255,0.12);
+    color: white;
+
+    font-size: 23px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.zoom-toolbar button:hover {
+    background: rgba(255,255,255,0.28);
+}
+
+@media (max-width: 700px) {
+    .zoom-toolbar button {
+        width: 40px;
+        height: 40px;
+    }
+}
